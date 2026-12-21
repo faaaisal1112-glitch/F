@@ -18,6 +18,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = []
     for market_name, market_id in MARKETS:
         keyboard.append([InlineKeyboardButton(market_name, callback_data=market_id)])
+    
     reply_markup = InlineKeyboardMarkup(keyboard)
     await context.bot.send_message(
         chat_id=update.effective_chat.id,
@@ -28,20 +29,24 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
+    
     selected_market = query.data
     prediction = "بيع (Down)"
     timeframe = "دقيقة 2"
-    response_text = f"*السوق*: {selected_market}\n" \
-                    f"*الوقت*: {timeframe}\n" \
-                    f"*التوقع*: {prediction}"
-    await query.edit_message_text(
-        text=response_text,
-        parse_mode='Markdown'
+    
+    response_text = (
+        f"*السوق*: {selected_market}\n"
+        f"*الوقت*: {timeframe}\n"
+        f"*التوقع*: {prediction}"
     )
+    
+    await query.edit_message_text(text=response_text, parse_mode='Markdown')
 
-if __name__ == '__main__':—
+if __name__ == '__main__':
     TOKEN = '9060296550:AAH8mSLwS6qjzQ_HIQ5SfT9h88RbDCMA1RQ'
-application = ApplicationBuilder().token(TOKEN).build()
-application.add_handler(CommandHandler('start', start))
-application.add_handler(CallbackQueryHandler(button))
-application.run_polling()
+    application = ApplicationBuilder().token(TOKEN).build()
+    
+    application.add_handler(CommandHandler('start', start))
+    application.add_handler(CallbackQueryHandler(button))
+    
+    application.run_polling()
