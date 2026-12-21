@@ -11,8 +11,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await context.bot.send_message(chat_id=update.effective_chat.id, text="أهلاً بك! البوت يعمل.")
 
 if __name__ == '__main__':
-    application=ApplicationBuilder().token('9060296550AAFZzFwxk2-abwMawY8ncpzhHGEVl6EnnRs
-').build()
+    application = =ApplicationBuilder().token(os.environ.get('BOT_TOKEN')).build()
+
     
     start_handler = CommandHandler('start', start)
     application.add_handler(start_handler)
