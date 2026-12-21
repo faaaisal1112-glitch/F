@@ -1,3 +1,4 @@
+import os
 import logging
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
@@ -43,7 +44,7 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.edit_message_text(text=response_text, parse_mode='Markdown')
 
 if __name__ == '__main__':
-    TOKEN = '9060296550:AAH8mSLwS6qjzQ_HIQ5SfT9h88RbDCMA1RQ'
+    TOKEN = os.getenv('BOT_TOKEN')
     application = ApplicationBuilder().token(TOKEN).build()
     
     application.add_handler(CommandHandler('start', start))
